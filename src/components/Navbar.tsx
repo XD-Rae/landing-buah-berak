@@ -18,24 +18,81 @@ const navigation = [
       {name: "Kulit Lumpia Erlangga", href: "/Lumpia"},
     ],
   },
-  // {
-  //   name: "Sertifikasi",
-  //   submenu: [
-  //     { name: "HKI", href: "/hki" },
-  //     { name: "Paten", href: "/paten" },
-  //     { name: "Desain Industri", href: "/desainindustri" },
-  //   ],
-  // },
   {name: "Kegiatan", href: "/activity"},
   {name: "Pelaporan", href: "/Pelaporan"},
 ];
 
+// Fungsi untuk menghitung jarak antara 2 koordinat (Rumus Haversine)
+const calculateDistance = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+) => {
+  const R = 6371e3; // Radius bumi dalam meter
+  const φ1 = (lat1 * Math.PI) / 180;
+  const φ2 = (lat2 * Math.PI) / 180;
+  const Δφ = ((lat2 - lat1) * Math.PI) / 180;
+  const Δλ = ((lon2 - lon1) * Math.PI) / 180;
+
+  const a =
+    Math.sin(Δφ / 2) * Math.sin(Δφ / 2) +
+    Math.cos(φ1) * Math.cos(φ2) * Math.sin(Δλ / 2) * Math.sin(Δλ / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+  return R * c; // Hasil dalam meter
+};
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState("");
-  const [mobileDropdowns, setMobileDropdowns] = useState({});
+  const [mobileDropdowns, setMobileDropdowns] = useState<{
+    [key: string]: boolean;
+  }>({});
+
+  // State untuk melacak apakah user ada di dalam radius
+  const [isWithinRadius, setIsWithinRadius] = useState(false);
+
   const location = useLocation();
   const dropdownRef = useRef<{[key: string]: HTMLDivElement | null}>({});
+
+  // Titik pusat koordinat
+  const TARGET_LAT = -5.7393443;
+  const TARGET_LNG = 105.6030942;
+  const MAX_DISTANCE = 3000; // 3000 meter
+
+  useEffect(() => {
+    // Mengecek lokasi user saat komponen dimuat
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userLat = position.coords.latitude;
+          const userLng = position.coords.longitude;
+
+          const distance = calculateDistance(
+            TARGET_LAT,
+            TARGET_LNG,
+            userLat,
+            userLng,
+          );
+
+          if (distance <= MAX_DISTANCE) {
+            setIsWithinRadius(true);
+          } else {
+            setIsWithinRadius(false);
+          }
+        },
+        (error) => {
+          console.warn(
+            "Gagal mendapatkan lokasi atau akses ditolak:",
+            error.message,
+          );
+          setIsWithinRadius(false); // Default disembunyikan jika akses ditolak
+        },
+        {enableHighAccuracy: true},
+      );
+    }
+  }, []);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -75,6 +132,14 @@ export default function Navbar() {
     return item.submenu?.some((sub: any) => sub.href === location.pathname);
   };
 
+  // Filter navigasi dinamis berdasarkan lokasi
+  const filteredNavigation = navigation.filter((item) => {
+    if (item.name === "Pelaporan") {
+      return isWithinRadius;
+    }
+    return true;
+  });
+
   return (
     <nav className="fixed w-full bg-white shadow-md z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -96,7 +161,7 @@ export default function Navbar() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-6 ml-auto">
-            {navigation.map((item) =>
+            {filteredNavigation.map((item) =>
               item.submenu ? (
                 <div
                   key={item.name}
@@ -149,7 +214,7 @@ export default function Navbar() {
                 >
                   {item.name}
                 </Link>
-              )
+              ),
             )}
           </div>
 
@@ -167,7 +232,7 @@ export default function Navbar() {
         {/* Mobile Menu Items */}
         {isOpen && (
           <div className="md:hidden px-4 pt-2 pb-4 space-y-1 transition-all">
-            {navigation.map((item) =>
+            {filteredNavigation.map((item) =>
               item.submenu ? (
                 <div key={item.name}>
                   <button
@@ -203,7 +268,7 @@ export default function Navbar() {
                 >
                   {item.name}
                 </Link>
-              )
+              ),
             )}
           </div>
         )}
