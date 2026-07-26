@@ -1,19 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { Navigation, Pagination, EffectCoverflow, Autoplay } from 'swiper/modules';
-import {emping} from '../data/programData';
-import { BookOpen, Users, Trophy, Heart, Search, GraduationCap, Book, Calendar, ChevronRight, ChevronDown, ChevronUp, MapPin, Phone } from 'lucide-react';
-import KegiatanDetail from '../components/KegiatanDetail';
-import { eventAPI } from '../services/api';
-import { Event } from '../types';
+import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
+import { emping } from '../data/programData';
+import { Users, MapPin, Phone, Calendar, ExternalLink, ShoppingBag } from 'lucide-react';
+
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import 'swiper/css/effect-coverflow';
-import { Navigate } from 'react-router-dom';
 
-const programs = [
+const profileUmkm = [
   {
     name: 'Nama Pemilik UMKM',
     description: 'Suhaernah',
@@ -21,13 +18,14 @@ const programs = [
   },
   {
     name: 'Alamat UMKM',
-    description: 'Analisis data dan machine learning untuk solusi bisnis dan teknologi',
+    description: 'Desa Buah Berak, Kec. Kalianda, Kab. Lampung Selatan', // Sudah disesuaikan
     icon: MapPin,
   },
   {
     name: 'Nomor Telepon',
     description: '0822-8268-2288',
     icon: Phone,
+    isPhone: true,
   },
   {
     name: 'Tahun Berdiri',
@@ -37,110 +35,89 @@ const programs = [
 ];
 
 const Emping = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedKurikulum, setSelectedKurikulum] = useState('');
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const [expandedCourses, setExpandedCourses] = useState<Record<string, boolean>>({});
-  const [showAllKegiatan, setShowAllKegiatan] = useState(false);
-  const [selectedKegiatan, setSelectedKegiatan] = useState<Event | null>(null);
-  const [kegiatan, setKegiatan] = useState<Event[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
   useEffect(() => {
     window.scrollTo(0, 0);
-    const fetchData = async () => {
-      try {
-        const data = await eventAPI.getAll();
-        setKegiatan(data);
-        setError(null);
-      } catch (err) {
-        setError('Gagal memuat data kegiatan');
-        console.error(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
   }, []);
 
-  const displayedKegiatan = showAllKegiatan ? kegiatan : kegiatan.slice(0, 6);
-
-  // Toggle expanded state for a specific curriculum
-  const toggleCourseExpansion = (itemId: string) => {
-    setExpandedCourses(prev => ({
-      ...prev,
-      [itemId]: !prev[itemId]
-    }));
-  };
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="text-center py-8">
-        <p className="text-red-500">{error}</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="py-24 sm:py-32">
-      {/* Programs Section */}
+    <div className="py-16 sm:py-24 bg-slate-50 min-h-screen">
+      {/* Header Section */}
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl lg:text-center">
-          <h2 className="text-base font-semibold leading-7 text-blue-800">PROFIL UMKM</h2>
-          <p className="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <span className="inline-block px-3.5 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold tracking-wide uppercase mb-3 border border-blue-200">
+            Profil UMKM Desa
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
             Emping Semoga Jaya
+          </h1>
+          <p className="mt-6 text-base sm:text-lg leading-relaxed text-gray-600">
+            Emping Semoga Jaya adalah camilan tradisional khas Indonesia yang terbuat dari biji melinjo pilihan. Emping ini memiliki cita rasa gurih dan tekstur renyah yang khas, sangat cocok sebagai pelengkap hidangan maupun camilan sehari-hari.
           </p>
-          <p className="mt-6 text-lg leading-8 text-gray-600">
-            Emping Semoga Jaya adalah camilan tradisional khas Indonesia yang terbuat dari biji melinjo pilihan. Emping ini memiliki cita rasa gurih dan tekstur renyah yang khas. Cocok sebagai pelengkap hidangan atau camilan sehari-hari.
-          </p>
-          <button
-            onClick={() => window.open('https://emping-semoga-jaya.vercel.app/', '_blank')}
-            className="mt-6 rounded-md bg-blue-600 px-4 py-2 text-white font-semibold shadow-sm hover:bg-blue-800 transition-colors">
-            Website Emping Semoga Jaya
-          </button>
-        </div>
 
-        <div className="mx-auto mt-16 max-w-2xl sm:mt-20 lg:mt-24 lg:max-w-none">
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-6 mb-16">
-            {programs.map((program) => (
-              <motion.div
-                key={program.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="flex flex-col rounded-xl bg-white p-8 shadow-lg hover:shadow-xl"
-              >
-                <dt className="flex items-center gap-x-3 text-lg font-semibold text-gray-900">
-                  {program.icon && <program.icon className="h-6 w-6 flex-none text-blue-600" />}
-                  {program.name}
-                </dt>
-                <dd className="mt-4 text-base text-gray-600 leading-relaxed">
-                  {program.description}
-                </dd>
-              </motion.div>
-            ))}
+          <div className="mt-8 flex justify-center">
+            <a
+              href="https://emping-semoga-jaya.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md hover:bg-blue-700 transition-all hover:shadow-lg"
+            >
+              <span>Kunjungi Website Resmi</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
+
+        {/* Info Grid */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {profileUmkm.map((item) => (
+            <motion.div
+              key={item.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.3 }}
+              className="flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+            >
+              <div>
+                <div className="flex items-center gap-x-3 mb-3">
+                  <div className="p-3 rounded-xl bg-blue-50 text-blue-600">
+                    <item.icon className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    {item.name}
+                  </h3>
+                </div>
+                <p className="text-base font-bold text-gray-900 mt-2 leading-snug">
+                  {item.description}
+                </p>
+              </div>
+
+              {/* Pintasan WhatsApp */}
+              {item.isPhone && (
+                <a
+                  href={`https://wa.me/${item.description.replace(/[^0-9]/g, '')}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center justify-center gap-2 text-xs font-medium text-emerald-700 bg-emerald-50 py-2 px-3 rounded-lg hover:bg-emerald-100 transition-colors"
+                >
+                  Hubungi via WhatsApp
+                </a>
+              )}
+            </motion.div>
+          ))}
+        </div>
       </div>
 
-
-      {/* Fasilitas Section with 3D Carousel */}
-      <div className="py-16 bg-gray-50">
+      {/* Katalog Produk Carousel */}
+      <div className="mt-20 py-12 bg-white border-y border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">Produk UMKM</h2>
-            <p className="mt-4 text-lg text-gray-600">
-              Produk yang Tersedia di UMKM Emping Semoga Jaya
+          <div className="text-center mb-8">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <ShoppingBag className="h-6 w-6 text-blue-600" />
+              <h2 className="text-2xl font-bold text-gray-900">Katalog Produk</h2>
+            </div>
+            <p className="text-sm text-gray-500">
+              Pilihan varian emping melinjo olahan UMKM Semoga Jaya
             </p>
           </div>
 
@@ -150,35 +127,39 @@ const Emping = () => {
             centeredSlides={true}
             slidesPerView={'auto'}
             coverflowEffect={{
-              rotate: 50,
+              rotate: 30,
               stretch: 0,
               depth: 100,
               modifier: 1,
-              slideShadows: true,
+              slideShadows: false,
             }}
             autoplay={{
-              delay: 3000,
+              delay: 3500,
               disableOnInteraction: false,
             }}
             pagination={{ clickable: true }}
             modules={[EffectCoverflow, Pagination, Autoplay]}
-            className="w-full py-12"
+            className="w-full py-6"
           >
             {emping.map((item) => (
               <SwiperSlide
                 key={item.id}
-                className="w-[300px] sm:w-[350px] bg-white rounded-xl overflow-hidden shadow-lg"
+                className="w-[280px] sm:w-[360px] bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100"
               >
-                <img
-                  src={item.foto}
-                  alt={item.nama}
-                  className="w-full h-[250px] object-cover"
-                />
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                <div className="h-60 sm:h-64 overflow-hidden">
+                  <img
+                    src={item.foto}
+                    alt={item.nama}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="p-5">
+                  <h3 className="text-lg font-bold text-gray-900 mb-2">
                     {item.nama}
                   </h3>
-                  <p className="text-gray-600">{item.deskripsi}</p>
+                  <p className="text-xs sm:text-sm text-gray-600 line-clamp-3 leading-relaxed">
+                    {item.deskripsi}
+                  </p>
                 </div>
               </SwiperSlide>
             ))}

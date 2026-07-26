@@ -110,11 +110,11 @@ const Home = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6">
             <span className="inline-block px-4 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4 mt-8">
-              Kegiatan Terbaru
+              Informasi Terbaru
             </span>
             <h2 className="text-3xl font-bold text-gray-900">Aktivitas Desa</h2>
             <p className="mt-4 text-lg text-gray-600">
-              Berbagai kegiatan terbaru yang dilaksanakan di Desa Buah Berak
+              Berbagai Informasi terbaru yang dilaksanakan di Desa Buah Berak
             </p>
           </div>
 
@@ -178,7 +178,7 @@ const Home = () => {
       </div>
       {selectedKegiatan && (
         <KegiatanDetail
-          kegiatan={selectedKegiatan}
+          Informasi={selectedKegiatan}
           onClose={() => setSelectedKegiatan(null)}
         />
       )}

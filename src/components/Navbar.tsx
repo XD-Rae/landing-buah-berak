@@ -18,7 +18,7 @@ const navigation = [
       {name: "Kulit Lumpia Erlangga", href: "/Lumpia"},
     ],
   },
-  {name: "Kegiatan", href: "/activity"},
+  {name: "Informasi", href: "/activity"},
   {name: "Pelaporan", href: "/Pelaporan"},
 ];
 
@@ -134,7 +134,7 @@ export default function Navbar() {
 
   // Filter navigasi dinamis berdasarkan lokasi
   const filteredNavigation = navigation.filter((item) => {
-    if (item.name === "Pelaporan") {
+    if (item.name === "Pelaporan1") {
       return isWithinRadius;
     }
     return true;

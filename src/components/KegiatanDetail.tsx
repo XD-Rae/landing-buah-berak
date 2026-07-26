@@ -4,12 +4,12 @@ import { Calendar, MapPin, X } from "lucide-react";
 import { Event } from "../types";
 
 interface KegiatanDetailProps {
-  kegiatan: Event;
+  Informasi: Event;
   onClose: () => void;
 }
 
 const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
-  kegiatan,
+  Informasi,
   onClose,
 }) => {
   return (
@@ -24,8 +24,8 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
         {/* ================= HERO ================= */}
         <div className="relative h-[380px] overflow-hidden">
           <img
-            src={kegiatan.foto}
-            alt={kegiatan.nama}
+            src={Informasi.foto}
+            alt={Informasi.nama}
             className="w-full h-full object-cover"
           />
 
@@ -40,10 +40,10 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
           </button>
 
           {/* Badge */}
-          {kegiatan.jenis && (
+          {Informasi.jenis && (
             <div className="absolute top-6 left-6">
               <span className="px-5 py-2 bg-blue-600 text-white rounded-full font-semibold shadow-lg">
-                {kegiatan.jenis}
+                {Informasi.jenis}
               </span>
             </div>
           )}
@@ -51,18 +51,18 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
           {/* Judul */}
           <div className="absolute bottom-8 left-8 right-8">
             <h1 className="text-4xl md:text-5xl font-bold text-white leading-tight">
-              {kegiatan.nama}
+              {Informasi.nama}
             </h1>
 
             <div className="flex flex-wrap gap-4 mt-6">
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md text-white">
                 <Calendar size={18} />
-                <span>{kegiatan.tanggal}</span>
+                <span>{Informasi.tanggal}</span>
               </div>
 
               <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md text-white">
                 <MapPin size={18} />
-                <span>{kegiatan.lokasi}</span>
+                <span>{Informasi.lokasi}</span>
               </div>
             </div>
           </div>
@@ -78,37 +78,37 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
                 Deskripsi
               </h2>
               <p className="text-gray-500">
-                Informasi lengkap mengenai kegiatan.
+                Informasi lengkap mengenai Informasi.
               </p>
             </div>
 
             <div className="prose prose-lg max-w-none text-gray-700 leading-8 whitespace-pre-line">
-              {kegiatan.deskripsi}
+              {Informasi.deskripsi}
             </div>
           </div>
 
           {/* Overview */}
-          {kegiatan.detailContent?.overview && (
+          {Informasi.detailContent?.overview && (
             <div className="bg-slate-50 rounded-2xl border p-6 mb-8 shadow-sm">
               <h3 className="text-xl font-bold mb-4 text-gray-900">
                 Overview
               </h3>
 
               <div className="prose max-w-none whitespace-pre-line">
-                {kegiatan.detailContent.overview}
+                {Informasi.detailContent.overview}
               </div>
             </div>
           )}
 
           {/* Sessions */}
-          {kegiatan.detailContent?.sessions && (
+          {Informasi.detailContent?.sessions && (
             <div className="bg-slate-50 rounded-2xl border p-6 mb-8 shadow-sm">
               <h3 className="text-xl font-bold mb-5 text-gray-900">
-                Sesi Kegiatan
+                Sesi Informasi
               </h3>
 
               <ul className="space-y-4">
-                {kegiatan.detailContent.sessions.map((session, index) => (
+                {Informasi.detailContent.sessions.map((session, index) => (
                   <li
                     key={index}
                     className="flex items-start text-gray-700"
@@ -125,14 +125,14 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
           )}
 
           {/* Equipment */}
-          {kegiatan.detailContent?.equipment && (
+          {Informasi.detailContent?.equipment && (
             <div className="bg-slate-50 rounded-2xl border p-6 mb-8 shadow-sm">
               <h3 className="text-xl font-bold mb-5 text-gray-900">
                 Peralatan yang Harus Dibawa
               </h3>
 
               <ul className="space-y-4">
-                {kegiatan.detailContent.equipment.map((item, index) => (
+                {Informasi.detailContent.equipment.map((item, index) => (
                   <li
                     key={index}
                     className="flex items-start text-gray-700"
@@ -148,10 +148,10 @@ const KegiatanDetail: React.FC<KegiatanDetailProps> = ({
         </div>
 
         {/* ================= FOOTER ================= */}
-        {kegiatan.link && (
+        {Informasi.link && (
           <div className="sticky bottom-0 bg-white border-t px-8 py-5">
             <a
-              href={kegiatan.link}
+              href={Informasi.link}
               target="_blank"
               rel="noopener noreferrer"
               className="block w-full text-center py-4 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold text-lg shadow-lg hover:shadow-xl hover:scale-[1.02] transition"

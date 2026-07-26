@@ -74,7 +74,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link to="/prestasi" className="text-gray-400 hover:text-white">
-                  Kegiatan
+                  Informasi
                 </Link>
               </li>
             </ul>
